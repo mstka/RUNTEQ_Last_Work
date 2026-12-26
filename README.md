@@ -293,3 +293,9 @@ OpenAI API連携は本リリースで導入し、MVPで記録したデータを�
 
 関係図などの操作性が求められる画面でReactなどの導入が必要になった場合は、**本リリース後に組み込む方向で検討**します。
 その際は、React単体のキャッチアップと、アプリに組み込む技術的な検証を行ったうえで、組み込むかどうかを判断します。
+
+
+
+# 画面遷移図
+【URL】
+https://www.figma.com/design/lt5SHHOpIzHKs4bA3NVT3Q/%E7%84%A1%E9%A1%8C?node-id=0-1&t=o921poakEyBmtxgy-1
