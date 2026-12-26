@@ -299,3 +299,10 @@ OpenAI API連携は本リリースで導入し、MVPで記録したデータを�
 # 画面遷移図
 【URL】
 https://www.figma.com/design/lt5SHHOpIzHKs4bA3NVT3Q/%E7%84%A1%E9%A1%8C?node-id=0-1&t=o921poakEyBmtxgy-1
+
+
+# ER図
+【URL】
+https://www.figma.com/design/BcqB9vX3Aalb1ZImX4IhBc/Untitled?node-id=0-1&t=TJ089Y53zsoaGbPz-1
+
+
