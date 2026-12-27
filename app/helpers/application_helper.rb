@@ -1,5 +1,5 @@
 module ApplicationHelper
-  SERVICE_NAME = "可視化システム"
+  SERVICE_NAME = "ComuView"
 
   def service_name = SERVICE_NAME
 
