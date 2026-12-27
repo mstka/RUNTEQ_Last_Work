@@ -1,0 +1,64 @@
+ja:
+  activerecord:
+    models:
+      member: メンバー
+      user: 利用者
+      topic: 話題
+      question: 質問
+      question_assignee: 指名先
+      answer: 回答
+      document: 資料
+      answer_document: 回答と資料の紐づけ
+    attributes:
+      member:
+        slack_user_id: SlackユーザーID
+        name: 氏名
+      user:
+        member: メンバー
+        password: パスワード
+        password_confirmation: パスワード（確認用）
+        password_challenge: 元のパスワード
+      topic:
+        name: 話題
+      question_assignee:
+        member: 指名先
+        member_id: 指名先
+      document:
+        title: 資料名
+        author: 作成者
+        author_id: 作成者
+        url: 資料リンク
+    errors:
+      messages:
+        invalid_web_address: はhttpまたはhttpsで始まるURLを入力してください
+      models:
+        user:
+          attributes:
+            password_challenge:
+              invalid: が正しくありません
+  activemodel:
+    errors:
+      messages:
+        invalid_web_address: はhttpまたはhttpsで始まるURLを入力してください
+        required: を選んでください
+    attributes:
+      manual_document:
+        answer_id: 回答
+        title: 資料名
+        author_id: 作成者
+        url: 資料リンク
+      user_registration:
+        name: 氏名
+        slack_user_id: SlackユーザーID
+        password: パスワード
+        password_confirmation: パスワード（確認用）
+  views:
+    pagination:
+      first: 最初
+      last: 最後
+      previous: 前へ
+      next: 次へ
+      truncate: …
+  time:
+    formats:
+      default: "%Y/%m/%d %H:%M"

@@ -1,0 +1,11 @@
+<% content_for :title, "ユーザー一覧" %>
+<h1>ユーザー一覧</h1>
+<% if @members.any? %>
+  <ul class="member-list">
+    <% @members.each do |member| %>
+      <li><%= link_to member.name, member_path(member), class: "button" %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="center">ユーザーはまだいません。Slackの投稿を取り込むと表示されます。</p>
+<% end %>

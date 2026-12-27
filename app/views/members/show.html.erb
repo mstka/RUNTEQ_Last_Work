@@ -1,0 +1,72 @@
+<% content_for :title, "#{@statistics.member.name}の集計" %>
+<h1 class="member-name"><%= @statistics.member.name %></h1>
+<dl class="stats">
+  <div class="stat"><dt>質問した回数</dt><dd><%= @statistics.questions_count %>回</dd></div>
+  <div class="stat"><dt>回答した回数</dt><dd><%= @statistics.answers_count %>回</dd></div>
+  <div class="stat"><dt>社内での負荷割合</dt><dd><%= percentage(@statistics.load_ratio) %></dd></div>
+  <div class="stat"><dt>資料の引用回数</dt><dd><%= @statistics.citations_count %>回</dd></div>
+  <div class="stat stat--main"><dt>支えた回答数</dt><dd><%= @statistics.supported_answers_count %>件</dd></div>
+</dl>
+<div class="stack"><%= link_to "ユーザー一覧に戻る", members_path, class: "button" %></div>
+
+<section aria-labelledby="helped-heading">
+  <h2 id="helped-heading">資料を使って答えた人</h2>
+  <% if @statistics.helped_members.any? %>
+    <ul class="people">
+      <% @statistics.helped_members.each do |member, count| %>
+        <li><%= link_to member.name, member_path(member) %>（<%= count %>件）</li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>まだ記録がありません。</p>
+  <% end %>
+</section>
+
+<section aria-labelledby="documents-heading">
+  <h2 id="documents-heading">作成した資料</h2>
+  <% if @statistics.documents.any? %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">資料名</th><th scope="col">支えた回答数</th><th scope="col">この資料を使って答えた人</th></tr>
+        </thead>
+        <tbody>
+          <% @statistics.documents.each do |support| %>
+            <tr>
+              <td><%= external_link(support.document.title, support.document.url) %></td>
+              <td><%= support.answers_count %>件</td>
+              <td><%= names_or_none(support.helped_members) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p>作成した資料の記録はありません。</p>
+  <% end %>
+</section>
+
+<% if @statistics.supported_answers.any? %>
+  <section aria-labelledby="supported-heading">
+    <h2 id="supported-heading">支えた回答</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">質問番号</th><th scope="col">内容</th><th scope="col">答えた人</th><th scope="col">日時</th></tr>
+        </thead>
+        <tbody>
+          <% @statistics.supported_answers.each do |answer| %>
+            <tr>
+              <td><%= link_to answer.question_id, question_path(answer.question), class: "button button--number", aria: { label: "質問#{answer.question_id}の詳細" } %></td>
+              <td><%= question_summary(answer.question) %></td>
+              <td><%= answer.member.name %></td>
+              <td><%= l answer.answered_at %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+<% end %>
+
+<p class="note">資料の引用回数は、この人が作成した資料が回答で使われた回数です。支えた回答数は、そのうち本人以外が答えた回答の件数で、1つの回答に資料が複数使われていても1件と数えます。負荷割合は「本人の回答数 ÷ チーム全体の回答数」で、担当や当番は考慮していません。</p>

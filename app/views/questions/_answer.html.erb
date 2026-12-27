@@ -1,0 +1,27 @@
+<article class="<%= class_names("answer", "answer--excluded": answer.is_excluded?) %>" id="<%= dom_id(answer) %>">
+  <div class="row">
+    <span class="answer__name"><%= answer.member.name %></span>
+    <span><%= l answer.answered_at %></span>
+    <% if answer.is_excluded? %><span class="badge">回答から外しています</span><% end %>
+    <%= select_tag "question[answerer_ids][#{answer.id}]", options_for_select(member_options, answer.member_id), form: "question-form", id: dom_id(answer, :member), aria: { label: "#{l answer.answered_at}の回答者" } %>
+    <% if answer.is_excluded? %>
+      <%= button_to "回答に戻す", restore_question_answer_path(question, answer), method: :patch, class: "button button--small" %>
+    <% else %>
+      <%= button_to "回答から外す", exclude_question_answer_path(question, answer), method: :patch, class: "button button--small" %>
+    <% end %>
+  </div>
+  <% if answer.documents.any? %>
+    <ul class="support">
+      <% answer.documents.each do |document| %>
+        <li class="row">
+          <span>資料：<%= external_link(document.title, document.url) %></span>
+          <span>作成者：<%= author_label(document) %></span>
+          <%= form_with url: question_document_path(question, document), scope: :document, method: :patch, data: { controller: "autosubmit", action: "change->autosubmit#submit" } do |f| %>
+            <%= f.select :author_id, options_for_select(member_options, document.author_id), { include_blank: "未記録" }, id: dom_id(document, "author_#{answer.id}"), aria: { label: "「#{document.title}」の作成者" } %>
+            <noscript><%= f.submit "保存", class: "button button--small" %></noscript>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</article>

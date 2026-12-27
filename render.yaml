@@ -1,0 +1,37 @@
+# RenderのBlueprint。New > Blueprint からこのリポジトリを選ぶと、WebサービスとDBが作られる。
+databases:
+  - name: slack-systems-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: slack-systems
+    runtime: ruby
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: ./bin/render-build.sh
+    startCommand: bundle exec puma -C config/puma.rb
+    healthCheckPath: /up
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: slack-systems-db
+          property: connectionString
+      - key: RAILS_MASTER_KEY
+        sync: false
+      - key: RAILS_MAX_THREADS
+        value: "3"
+      - key: SOLID_QUEUE_IN_PUMA
+        value: "true"
+      - key: SLACK_SIGNING_SECRET
+        sync: false
+      - key: SLACK_BOT_TOKEN
+        sync: false
+      - key: SLACK_TEAM_ID
+        sync: false
+      - key: SLACK_CHANNEL_ID
+        sync: false

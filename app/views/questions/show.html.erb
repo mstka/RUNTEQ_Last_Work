@@ -1,0 +1,56 @@
+<% content_for :title, "質問情報編集" %>
+<div class="page-head">
+  <h1>質問情報編集</h1>
+  <%= link_to "一覧に戻る", questions_path, class: "button" %>
+</div>
+
+<p class="large">質問番号：<%= @question.id %></p>
+<p class="large">質問者：<%= @question.asker.name %></p>
+
+<%# 訂正した内容は「保存」でまとめて送る。回答者の欄は、form属性でこのフォームに含める %>
+<%= form_with url: question_path(@question), scope: :question, method: :patch, id: "question-form" do %>
+<% end %>
+
+<section class="section" aria-labelledby="content-heading">
+  <h2 id="content-heading">質問内容</h2>
+  <p class="content"><%= question_content(@question) %></p>
+</section>
+
+<section class="section" aria-labelledby="permalink-heading">
+  <h2 id="permalink-heading">Slackメッセージリンク</h2>
+  <p class="box"><%= @question.slack_permalink ? external_link(@question.slack_permalink, @question.slack_permalink) : "リンクはありません" %></p>
+</section>
+
+<section class="section" aria-labelledby="people-heading">
+  <h2 id="people-heading">関係者</h2>
+  <h3>指名先</h3>
+  <div class="box" id="assignees">
+    <%= hidden_field_tag "question[assignee_ids][]", "", id: nil, form: "question-form" %>
+    <% member_options.each do |name, id| %>
+      <label class="choice">
+        <%= check_box_tag "question[assignee_ids][]", id, @question.assignees.any? { |member| member.id == id }, id: "assignee_#{id}", form: "question-form" %>
+        <%= name %>
+      </label>
+    <% end %>
+  </div>
+
+  <h3>回答者と、回答に使われた資料</h3>
+  <div class="box">
+    <% if @question.answers.any? %>
+      <% @question.answers.each do |answer| %>
+        <%= render "questions/answer", question: @question, answer: answer %>
+      <% end %>
+    <% else %>
+      <p>回答はまだありません。</p>
+    <% end %>
+  </div>
+</section>
+
+<div class="form-foot">
+  <p class="large">日時：<%= l @question.asked_at %></p>
+  <button type="submit" form="question-form" class="button">保存</button>
+</div>
+
+<% if @question.answers.any? %>
+  <%= render "questions/manual_document_form", question: @question, manual_document: @manual_document %>
+<% end %>

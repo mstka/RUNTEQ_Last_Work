@@ -1,0 +1,134 @@
+/* 配置は画面遷移図に合わせ、色は青系でまとめる */
+:root {
+  --ink: #1f2d33;
+  --line: #76909e;
+  --header: #2f6f8f;
+  --button: #d5e8f0;
+  --button-hover: #b9d8e5;
+  --light: #eef5f8;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: var(--ink);
+  font-family: Inter, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+  line-height: 1.6;
+}
+
+h1 { font-size: 1.75rem; font-weight: 400; text-align: center; line-height: 1.4; margin: 0 0 1.5rem; }
+h2 { font-size: 1.25rem; font-weight: 400; margin: 1.5rem 0 .5rem; }
+h3 { font-size: 1rem; font-weight: 400; margin: 1rem 0 .25rem; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #1a5fb4; outline-offset: 2px; }
+
+.container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 3rem; flex: 1; }
+.center { text-align: center; }
+.large { font-size: 1.25rem; margin: .5rem 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ヘッダー・フッター */
+.site-header { background: var(--header); padding: 1.25rem 2.5rem; min-height: 5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.site-header form { margin: 0; }
+.logo { color: #fff; font-size: 1.6rem; text-decoration: none; }
+.header-button { display: inline-block; min-width: 9rem; padding: .4rem 1rem; border: 0; background: var(--light); color: var(--ink); font: inherit; font-size: .9rem; text-align: center; text-decoration: none; cursor: pointer; }
+.header-button:hover { background: #fff; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 1rem 9rem; padding: 1.5rem 6.5rem; }
+.site-footer a { text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+
+/* 通知 */
+.flash, .errors { border: 1px solid var(--line); padding: .6rem 1rem; margin: 0 0 1.25rem; }
+.flash--alert, .errors { border-width: 2px; font-weight: 700; }
+.errors ul { margin: 0; padding-left: 1.2rem; }
+
+/* ボタン・フォーム */
+.button { display: inline-block; padding: .5rem 1.25rem; border: 0; background: var(--button); color: var(--ink); font: inherit; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
+.button:hover { background: var(--button-hover); }
+.button--large { padding: 1rem; font-size: 1.25rem; }
+.button--small { padding: .25rem .75rem; font-size: .875rem; }
+.button--number { min-width: 3.5rem; padding: .2rem .5rem; }
+.stack { display: flex; flex-direction: column; align-items: center; gap: 1rem; margin: 2rem 0; }
+.stack .button { width: 20rem; max-width: 100%; }
+.stack form { display: contents; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.row form { margin: 0; }
+.form { max-width: 37rem; margin: 0 auto; }
+.form--left { margin: 0; }
+.form__submit { text-align: right; }
+.field { margin-bottom: 1rem; }
+.field label { display: block; font-size: 1.15rem; }
+.hint, .note { font-size: .85rem; margin: .25rem 0 0; }
+.note { margin-top: 1.5rem; }
+input[type=text], input[type=password], input[type=url], select { padding: .5rem; border: 1px solid var(--line); background: #fff; color: inherit; font: inherit; }
+.field input, .field select { width: 100%; }
+.field_with_errors { display: contents; }
+.page-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-bottom: 1.5rem; }
+.page-head h1 { grid-column: 2; margin: 0; }
+.page-head .button { justify-self: end; }
+.form-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+
+/* TOP・ダッシュボード */
+.top { text-align: center; padding-top: 5rem; }
+.dashboard { display: grid; grid-template-columns: repeat(2, minmax(0, 23rem)); justify-content: center; gap: 2.5rem 4rem; padding-top: 3rem; }
+.dashboard__mypage { grid-column: 1 / -1; justify-self: center; width: 23rem; max-width: 100%; }
+
+/* 一覧の表。画面遷移図のとおり、表の中でスクロールする */
+.table-wrap { overflow: auto; max-height: 60vh; border: 1px solid var(--line); }
+table { width: 100%; border-collapse: separate; border-spacing: 0; }
+th, td { padding: .75rem; text-align: center; border: 0 solid var(--line); border-width: 0 1px 1px 0; }
+th { position: sticky; top: 0; background: var(--light); font-size: 1.1rem; font-weight: 400; white-space: nowrap; }
+th:last-child, td:last-child { border-right: 0; }
+tbody tr:last-child td { border-bottom: 0; }
+.url { word-break: break-all; }
+.filter { text-align: right; margin: 0 0 .5rem; }
+.badge { display: inline-block; padding: 0 .5rem; border: 1px solid var(--line); font-size: .8rem; white-space: nowrap; }
+.pagination { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; margin-top: 1rem; }
+.pagination .current { font-weight: 700; }
+
+/* 質問情報編集 */
+.content { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.box { border: 1px solid var(--line); padding: .6rem .75rem; margin: 0; overflow-wrap: anywhere; }
+.choice { display: inline-flex; align-items: center; gap: .35rem; margin-right: 1.25rem; }
+.answer + .answer { border-top: 1px solid var(--line); margin-top: .75rem; padding-top: .75rem; }
+.answer__name { font-weight: 700; }
+.answer--excluded .answer__name { text-decoration: line-through; }
+.support { list-style: none; margin: .5rem 0 0; padding: 0 0 0 1.5rem; }
+
+/* 人ごとの数値集計 */
+.member-list { list-style: none; margin: 0 auto; padding: 2rem 1.75rem; width: 19rem; max-width: 100%; border: 1px solid var(--line); }
+.member-list li + li { margin-top: .75rem; }
+.member-list .button { width: 100%; font-weight: 400; font-size: 1.15rem; }
+.member-name { font-size: 2.5rem; }
+.stats { margin: 0; }
+.stat { display: grid; grid-template-columns: 1fr 1fr; font-size: 1.25rem; line-height: 1.9; }
+.stat dt { text-align: right; }
+.stat dt::after { content: "："; }
+.stat dd { margin: 0; }
+.people { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+
+/* 利用規約・プライバシーポリシー */
+.document { max-width: 50rem; margin: 0 auto; }
+.document__body { background: var(--light); padding: 1rem 2rem 2rem; }
+
+/* 角の丸み */
+.button, .header-button, .flash, .errors,
+.table-wrap, .box, .member-list, .document__body,
+input[type=text], input[type=password], input[type=url], select { border-radius: var(--radius); }
+.badge { border-radius: 999px; background: var(--light); }
+
+@media (max-width: 640px) {
+  .site-header { padding: 1rem; }
+  .site-footer nav { padding: 1rem 1.5rem; gap: 1rem 2rem; }
+  .dashboard { grid-template-columns: 1fr; gap: 1rem; }
+  .dashboard__mypage { width: 100%; }
+  .page-head { grid-template-columns: 1fr auto; gap: 1rem; }
+  .page-head h1 { grid-column: 1; text-align: left; }
+  .member-name { font-size: 2rem; }
+}

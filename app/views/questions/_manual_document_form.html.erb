@@ -1,0 +1,24 @@
+<section class="section" aria-labelledby="manual-document-heading">
+  <h2 id="manual-document-heading">資料を手動で追加</h2>
+  <p class="hint">口頭で教わった内容や、リンクが貼られなかった資料を記録できます。</p>
+  <%= form_with model: manual_document, url: question_documents_path(question), class: "form form--left" do |f| %>
+    <%= render "shared/errors", record: manual_document %>
+    <div class="field">
+      <%= f.label :answer_id %>
+      <%= f.select :answer_id, question.answers.map { |answer| [ "#{answer.member.name}（#{l answer.answered_at}）", answer.id ] } %>
+    </div>
+    <div class="field">
+      <%= f.label :title %>
+      <%= f.text_field :title %>
+    </div>
+    <div class="field">
+      <%= f.label :author_id %>
+      <%= f.select :author_id, member_options, include_blank: "未記録" %>
+    </div>
+    <div class="field">
+      <%= f.label :url, "資料リンク（なくても登録できます）" %>
+      <%= f.url_field :url %>
+    </div>
+    <div class="form__submit"><%= f.submit "資料を追加", class: "button" %></div>
+  <% end %>
+</section>

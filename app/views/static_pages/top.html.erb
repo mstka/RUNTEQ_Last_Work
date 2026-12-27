@@ -1,0 +1,8 @@
+<% content_for :without_header, "true" %>
+<section class="top">
+  <h1><%= service_name %></h1>
+  <div class="stack">
+    <%= link_to "新規登録", signup_path, class: "button" %>
+    <%= link_to "ログイン", login_path, class: "button" %>
+  </div>
+</section>

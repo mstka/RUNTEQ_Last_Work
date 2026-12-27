@@ -1,0 +1,8 @@
+<header class="site-header">
+  <%= link_to service_name, home_path, class: "logo" %>
+  <% if current_page?(dashboard_path) %>
+    <%= button_to "ログアウト", logout_path, method: :delete, class: "header-button" %>
+  <% elsif logged_in? %>
+    <%= link_to "マイページ", mypage_path, class: "header-button" %>
+  <% end %>
+</header>

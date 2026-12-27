@@ -1,0 +1,7 @@
+<% content_for :title, "マイページ" %>
+<h1>マイページ</h1>
+<p class="center large">「<%= current_user.name %>」でログインしています</p>
+<div class="stack">
+  <%= link_to "パスワード変更", edit_password_path, class: "button" %>
+  <%= button_to "ログアウト", logout_path, method: :delete, class: "button" %>
+</div>

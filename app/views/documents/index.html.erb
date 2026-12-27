@@ -1,0 +1,39 @@
+<% content_for :title, "資料一覧" %>
+<h1>資料一覧</h1>
+<p class="filter">
+  作成者が未記録 <strong><%= @unrecorded_count %>件</strong>
+  <% if @unrecorded_only %>
+    <%= link_to "すべて表示", documents_path %>
+  <% else %>
+    <%= link_to "未記録だけ表示", documents_path(author: "unrecorded") %>
+  <% end %>
+</p>
+<% if @documents.any? %>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">資料番号</th>
+          <th scope="col">資料名</th>
+          <th scope="col">作成者</th>
+          <th scope="col">資料リンク</th>
+          <th scope="col">日時</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @documents.each do |document| %>
+          <tr>
+            <td><%= link_to document.id, edit_document_path(document), class: "button button--number", aria: { label: "資料#{document.id}を編集" } %></td>
+            <td><%= document.title %></td>
+            <td><%= author_label(document) %></td>
+            <td class="url"><%= document.url ? external_link(document.url, document.url) : "なし" %></td>
+            <td><%= l document.created_at %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <p class="center">表示する資料はありません。</p>
+<% end %>
+<%= paginate @documents %>

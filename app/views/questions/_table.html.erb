@@ -1,0 +1,29 @@
+<%# locals: (questions:) %>
+<% if questions.any? %>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">質問番号</th>
+          <th scope="col">質問者</th>
+          <th scope="col">内容</th>
+          <th scope="col">関係者</th>
+          <th scope="col">日時</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% questions.each do |question| %>
+          <tr>
+            <td><%= link_to question.id, question_path(question), class: "button button--number", aria: { label: "質問#{question.id}の詳細" } %></td>
+            <td><%= question.asker.name %></td>
+            <td><%= question_summary(question) %></td>
+            <td><%= names_or_none(question.assignees | question.answerers) %></td>
+            <td><%= l question.asked_at %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <p class="center">表示する質問はありません。</p>
+<% end %>
