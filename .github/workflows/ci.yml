@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+# 同じブランチに続けてpushされたら、古い実行を止める
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - name: RuboCop
+        run: bin/rubocop -f github
+      - name: 脆弱性の検査
+        run: |
+          bin/brakeman --no-pager
+          bin/bundler-audit
+          bin/importmap audit
+
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          # CIの中だけで使うDBなので、パスワードなしで接続する
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: --health-cmd="pg_isready" --health-interval=10s --health-timeout=5s --health-retries=3
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - name: テスト
+        env:
+          RAILS_ENV: test
+          DB_HOST: localhost
+          DB_USERNAME: postgres
+        run: bin/rails db:test:prepare test
+      - name: Renderと同じ条件で起動できるか
+        env:
+          RAILS_ENV: test
+          DB_HOST: localhost
+          DB_USERNAME: postgres
+          PORT: 10000
+          WEB_CONCURRENCY: 1
+          SOLID_QUEUE_IN_PUMA: "true"
+        run: |
+          bundle exec puma -C config/puma.rb &
+          curl --silent --show-error --fail --retry 30 --retry-delay 1 --retry-all-errors --output /dev/null http://localhost:10000/up
+          # 起動した直後に落ちないことも確かめる
+          sleep 8
+          curl --silent --show-error --fail --output /dev/null http://localhost:10000/up

@@ -1,0 +1,16 @@
+/.bundle
+/log/*
+!/log/.keep
+/tmp/*
+!/tmp/.keep
+/storage/*
+/public/assets
+/coverage/
+/node_modules
+
+# 秘密情報
+/.env*
+!/.env.example
+/config/*.key
+
+*:Zone.Identifier

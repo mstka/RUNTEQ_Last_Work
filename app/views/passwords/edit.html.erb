@@ -1,0 +1,19 @@
+<% content_for :title, "パスワード変更" %>
+<h1>パスワード変更</h1>
+<%= form_with model: current_user, url: password_path, method: :patch, class: "form" do |f| %>
+  <%= render "shared/errors", record: current_user %>
+  <div class="field">
+    <%= f.label :password_challenge %>
+    <%= f.password_field :password_challenge, autocomplete: "current-password", required: true %>
+  </div>
+  <div class="field">
+    <%= f.label :password, "新しいパスワード" %>
+    <%= f.password_field :password, autocomplete: "new-password", required: true, minlength: User::PASSWORD_MIN_LENGTH, aria: { describedby: "password-hint" } %>
+    <p class="hint" id="password-hint"><%= User::PASSWORD_MIN_LENGTH %>文字以上</p>
+  </div>
+  <div class="field">
+    <%= f.label :password_confirmation, "新しいパスワード（確認用）" %>
+    <%= f.password_field :password_confirmation, autocomplete: "new-password", required: true %>
+  </div>
+  <div class="form__submit"><%= f.submit "パスワード変更", class: "button" %></div>
+<% end %>

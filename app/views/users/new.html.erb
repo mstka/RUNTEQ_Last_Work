@@ -1,0 +1,24 @@
+<% content_for :title, "サインアップ" %>
+<h1>サインアップ</h1>
+<%= form_with model: @registration, url: signup_path, class: "form" do |f| %>
+  <%= render "shared/errors", record: @registration %>
+  <div class="field">
+    <%= f.label :name %>
+    <%= f.text_field :name, autocomplete: "name", required: true %>
+  </div>
+  <div class="field">
+    <%= f.label :slack_user_id %>
+    <%= f.text_field :slack_user_id, required: true, aria: { describedby: "slack-id-hint" } %>
+    <p class="hint" id="slack-id-hint">Slackのプロフィール →「︙」→「メンバーIDをコピー」で確認できます（例：U012ABCDEF）</p>
+  </div>
+  <div class="field">
+    <%= f.label :password %>
+    <%= f.password_field :password, autocomplete: "new-password", required: true, minlength: User::PASSWORD_MIN_LENGTH, aria: { describedby: "password-hint" } %>
+    <p class="hint" id="password-hint"><%= User::PASSWORD_MIN_LENGTH %>文字以上</p>
+  </div>
+  <div class="field">
+    <%= f.label :password_confirmation %>
+    <%= f.password_field :password_confirmation, autocomplete: "new-password", required: true %>
+  </div>
+  <div class="form__submit"><%= f.submit "登録", class: "button" %></div>
+<% end %>

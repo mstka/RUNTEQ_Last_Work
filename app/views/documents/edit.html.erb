@@ -1,0 +1,28 @@
+<% content_for :title, "資料情報編集" %>
+<div class="page-head">
+  <h1>資料情報編集</h1>
+  <%= link_to "一覧に戻る", documents_path, class: "button" %>
+</div>
+<p class="large">資料番号：<%= @document.id %></p>
+<%= form_with model: @document, id: "document-form", class: "form form--left" do |f| %>
+  <%= render "shared/errors", record: @document %>
+  <div class="field">
+    <%= f.label :title %>
+    <%= f.text_field :title, required: true %>
+  </div>
+  <div class="field">
+    <%= f.label :author_id %>
+    <%= f.select :author_id, member_options, include_blank: "未記録" %>
+  </div>
+  <div class="field">
+    <%= f.label :url %>
+    <%= f.url_field :url %>
+  </div>
+<% end %>
+<div class="form-foot">
+  <p class="large">日時：<%= l @document.created_at %></p>
+  <div class="row">
+    <%= button_to "削除", document_path(@document), method: :delete, class: "button", form: { data: { turbo_confirm: "この資料を削除しますか？ 質問と回答は残ります。" } } %>
+    <button type="submit" form="document-form" class="button">保存</button>
+  </div>
+</div>
