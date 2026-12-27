@@ -81,6 +81,24 @@ class SampleTeam
     new(...).load!
   end
 
+  # 架空のデータだけを削除する。
+  # 利用者が登録に使ったメンバーや、実際の質問・資料で使われているメンバーは残す
+  def self.delete!
+    ApplicationRecord.transaction do
+      Question.where(slack_channel_id: CHANNEL_ID).destroy_all
+      urls = DOCUMENTS.values.filter_map(&:last)
+      titles_without_url = DOCUMENTS.values.select { |_, _, url| url.nil? }.map(&:first)
+      Document.where(url: urls).or(Document.where(url: nil, title: titles_without_url))
+              .where.missing(:answer_documents).destroy_all
+      Member.where(slack_user_id: member_ids).where.missing(:user, :documents).each(&:destroy)
+      Topic.where(name: TOPICS.values).where.missing(:questions).destroy_all
+    end
+  end
+
+  def self.member_ids
+    Array.new(MEMBERS.size) { |index| format("USAMPLE%02d", index + 1) }
+  end
+
   def initialize(now: Time.current)
     @now = now
   end
@@ -99,8 +117,8 @@ class SampleTeam
   attr_reader :now
 
   def load_members
-    @members = MEMBERS.each_with_index.to_h do |(key, name), index|
-      member = Member.find_or_initialize_by(slack_user_id: format("USAMPLE%02d", index + 1))
+    @members = MEMBERS.zip(self.class.member_ids).to_h do |(key, name), slack_user_id|
+      member = Member.find_or_initialize_by(slack_user_id: slack_user_id)
       member.update!(name: name)
       [ key, member ]
     end
